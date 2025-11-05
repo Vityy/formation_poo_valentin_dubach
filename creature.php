@@ -1,6 +1,6 @@
 <?php
 
-class creature
+class Creature
 {
     private string $nom = "";
     private int $sante = 0;
@@ -9,13 +9,13 @@ class creature
 
     public function __construct(string $nom, int $sante, int $force, int $defense)
     {
-        $this->nom = $nom;
-        $this->sante = $sante;
-        $this->force = $force;
-        $this->defense = $defense;
+        $this->setNom($nom);
+        $this->setSante($sante);
+        $this->setForce($force);
+        $this->setDefense($defense);
     }
 
-    public function attaquer(creature $adversaire)
+    public function attaquer(Creature $adversaire)
     {
         $degatsAInfliger = $this->force - $adversaire->defense;
 
@@ -41,6 +41,48 @@ class creature
 
     public function crier()
     {
-        return "Crea.. Crea.. Creature!!!";
+        return "";
+    }
+
+    // Getters & Setters
+
+    function getNom()
+    {
+        return $this->getCri();
+    }
+
+    function setNom($nom)
+    {
+        $this->nom = $nom;
+    }
+
+    function getSante()
+    {
+        return $this->sante;
+    }
+
+    function setSante($sante)
+    {
+        $this->sante = $sante;
+    }
+
+    function getForce()
+    {
+        return $this->force;
+    }
+
+    function setForce($force)
+    {
+        $this->force = $force;
+    }
+
+    function getDefense()
+    {
+        return $this->defense;
+    }
+
+    function setDefense($defense)
+    {
+        $this->defense = $defense;
     }
 }
